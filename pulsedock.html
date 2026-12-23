@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseDock — Instant Workspace Sync</title>
+  <meta name="description" content="Zero-bloat, sub-second SaaS landing page demo built for 100/100 PageSpeed and instant copy editing." />
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #111520;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fb;
+      --muted: #9aa4b8;
+      --accent: #34d399;
+      --accent-dark: #052e22;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(900px 420px at 50% -10%, rgba(52, 211, 153, 0.14), transparent 70%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    nav { display: flex; align-items: center; gap: 18px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, opacity .12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-dark); }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.2); }
+
+    .hero { text-align: center; padding: 84px 0 64px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(52, 211, 153, 0.1); color: var(--accent); border: 1px solid rgba(52, 211, 153, 0.25);
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.035em;
+      max-width: 780px; margin: 0 auto 20px;
+    }
+    .sub {
+      color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem);
+      max-width: 600px; margin: 0 auto 32px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    .preview {
+      margin: 48px auto 0; max-width: 860px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    .preview-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);
+    }
+    .lights { display: flex; gap: 7px; }
+    .lights span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.16); }
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 24px;
+    }
+    .metric {
+      background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; text-align: left;
+    }
+    .metric b { display: block; font-size: 1.7rem; letter-spacing: -0.03em; color: var(--accent); }
+    .metric span { color: var(--muted); font-size: 0.88rem; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; padding: 36px 0 64px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(17, 21, 32, 0.95));
+      border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 18px;
+      padding: 40px 24px; text-align: center; margin-bottom: 56px;
+    }
+    .cta-box h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 10px; letter-spacing: -0.025em; }
+    .cta-box p { color: var(--muted); margin-bottom: 22px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 40px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .edit-banner {
+      position: fixed; bottom: 16px; right: 16px; z-index: 20;
+      display: flex; gap: 8px; background: #141a28; border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 8px 10px; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .edit-banner button {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .edit-banner button.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
+    [contenteditable="true"] { outline: 1px dashed var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+    @media (max-width: 680px) {
+      .metrics { grid-template-columns: 1fr; }
+      nav a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span><span data-key="brand">PulseDock</span></div>
+      <nav>
+        <a href="#features" class="hide-sm">Features</a>
+        <a href="#download" class="btn btn-primary" data-key="navCta">Download App</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pill" data-key="badge">Zero bloat · Sub-second load · Editable copy</div>
+        <h1 data-key="headline">Ship your desktop app to users in under a second.</h1>
+        <p class="sub" data-key="subheadline">
+          A razor-sharp, single-page showcase built for instant first paint, clear product storytelling, and effortless copy edits—without heavy frameworks slowing you down.
+        </p>
+        <div class="cta-row" id="download">
+          <a href="#download" class="btn btn-primary" data-key="primaryCta">Download for macOS &amp; Windows</a>
+          <a href="#features" class="btn btn-ghost" data-key="secondaryCta">See How It Works</a>
+        </div>
+
+        <div class="preview" aria-label="Performance showcase">
+          <div class="preview-bar">
+            <div class="lights"><span></span><span></span><span></span></div>
+            <span style="font-size:0.8rem;color:var(--muted);">Lighthouse Target Snapshot</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>100</b><span>Performance Score</span></div>
+            <div class="metric"><b>&lt; 0.3s</b><span>Largest Contentful Paint</span></div>
+            <div class="metric"><b>&lt; 10 KB</b><span>Total Page Weight</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" id="features">
+        <article class="card">
+          <h3 data-key="f1Title">Instant First Paint</h3>
+          <p data-key="f1Body">Zero third-party script bloat, zero layout shift, and clean semantic HTML so visitors see your app immediately on any connection.</p>
+        </article>
+        <article class="card">
+          <h3 data-key="f2Title">Edit Copy in Seconds</h3>
+          <p data-key="f2Body">Every headline, button, and feature lives in a clean JSON config—or click "Edit Copy" below to test inline editing right on the page.</p>
+        </article>
+        <article class="card">
+          <h3 data-key="f3Title">Built to Convert</h3>
+          <p data-key="f3Body">Focused single-page hierarchy with clear above-the-fold value, visual proof, and direct download actions on desktop and mobile.</p>
+        </article>
+      </section>
+
+      <section class="cta-box">
+        <h2 data-key="bottomTitle">Ready to launch without the wait?</h2>
+        <p data-key="bottomSub">Download the latest build in one click—free to try, zero setup required.</p>
+        <a href="#download" class="btn btn-primary" data-key="bottomCta">Get Started Now</a>
+      </section>
+    </main>
+
+    <footer>
+      <span data-key="footerLeft">© 2026 PulseDock. All rights reserved.</span>
+      <span>Built for speed · Zero external dependencies</span>
+    </footer>
+  </div>
+
+  <div class="edit-banner" role="region" aria-label="Copy editor controls">
+    <button id="toggleEdit" type="button">Edit Copy</button>
+    <button id="exportJson" type="button" hidden>Copy JSON</button>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleEdit');
+    const exportBtn = document.getElementById('exportJson');
+    const editableNodes = document.querySelectorAll('[data-key]');
+    let editing = false;
+
+    toggleBtn.addEventListener('click', () => {
+      editing = !editing;
+      editableNodes.forEach(el => el.setAttribute('contenteditable', String(editing)));
+      toggleBtn.classList.toggle('active', editing);
+      toggleBtn.textContent = editing ? 'Done Editing' : 'Edit Copy';
+      exportBtn.hidden = !editing;
+    });
+
+    exportBtn.addEventListener('click', async () => {
+      const data = {};
+      editableNodes.forEach(el => { data[el.dataset.key] = el.textContent.trim(); });
+      await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+      exportBtn.textContent = 'Copied!';
+      setTimeout(() => { exportBtn.textContent = 'Copy JSON'; }, 1400);
+    });
+  </script>
+</body>
+</html>
